@@ -277,7 +277,7 @@ func TestCacheSurvivesAnUnwritableDirectory(t *testing.T) {
 func TestCacheDoesNotOutliveTheSignIn(t *testing.T) {
 	writeCredentials(t, `{"claudeAiOauth":{"accessToken":"sk-tok"}}`)
 	serveUsage(t, func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(liveLimits))
+		w.Write([]byte(openLimits))
 	})
 
 	if _, reason := Lookup(window.Session); reason != "" {
@@ -307,7 +307,7 @@ func TestCacheDoesNotCrossAccounts(t *testing.T) {
 	var sentFor []string
 	serveUsage(t, func(w http.ResponseWriter, r *http.Request) {
 		sentFor = append(sentFor, r.Header.Get("authorization"))
-		w.Write([]byte(`{"limits":[{"group":"session","percent":11,"resets_at":"2026-08-14T19:50:00Z"}]}`))
+		w.Write([]byte(`{"limits":[{"group":"session","percent":11,"resets_at":"2099-08-14T19:50:00Z"}]}`))
 	})
 
 	if _, reason := Lookup(window.Session); reason != "" {

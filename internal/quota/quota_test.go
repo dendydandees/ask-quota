@@ -19,7 +19,7 @@ func refuseAnyRequest(t *testing.T) {
 func TestLookupReadsAWorkingWindow(t *testing.T) {
 	writeCredentials(t, `{"claudeAiOauth":{"accessToken":"sk-tok"}}`)
 	serveUsage(t, func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(liveLimits))
+		w.Write([]byte(openLimits))
 	})
 
 	got, reason := Lookup(window.Session)
