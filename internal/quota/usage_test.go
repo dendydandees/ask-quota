@@ -42,6 +42,10 @@ const liveLimits = `{"limits":[
    "percent":7,"resets_at":"2026-08-16T06:00:00.234112+00:00"}
 ]}`
 
+// openLimits is liveLimits with resets that are still ahead, for tests that go
+// through Lookup and so read the real clock instead of testNow.
+var openLimits = strings.ReplaceAll(liveLimits, "2026-", "2099-")
+
 // The shape captured from a live account on 2026-08-14. Six fractional digits
 // and a numeric offset rather than Z, which is what actually comes back.
 func TestUsageParsesTheLiveShape(t *testing.T) {

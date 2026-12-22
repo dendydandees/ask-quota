@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Builds are pinned to Go 1.26.12. `govulncheck` found 14 reachable
+  standard-library vulnerabilities on Go 1.25, which has no fixed release.
+
 ## v0.2.1 — 2026-08-15
 
 ### Fixed
